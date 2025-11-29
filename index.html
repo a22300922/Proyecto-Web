@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Todo sobre flores - Registro de Flores</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="Todo sobre flores..." class="search-input">
+                <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                </svg>
+            </div>
+        </div>
+        
+    </header>
+
+    <main class="container">
+        <!-- Records Section -->
+        <section class="records-section">
+            <h2 class="section-title">Tus registros:</h2>
+            <div id="flowersContainer" class="flowers-grid">
+                <!-- Flower cards will be loaded here -->
+            </div>
+        </section>
+
+        <!-- New Record Form -->
+        <section class="form-section">
+            <div class="form-card">
+                <h3 class="form-title">Nuevo registro:</h3>
+                <form id="flowerForm" class="flower-form">
+                    <div class="form-layout">
+                        <div class="form-fields">
+                            <input type="text" name="nombre_comun" placeholder="Nombre común" required class="form-input">
+                            <input type="text" name="nombre_cientifico" placeholder="Nombre científico" class="form-input">
+                            <select name="genero" class="form-select">
+                                <option value="">Genero</option>
+                            </select>
+                            <select name="origen" class="form-select">
+                                <option value="">Origen</option>
+                            </select>
+                            <select name="epoca_floracion" class="form-select">
+                                <option value="">Época de floración</option>
+                            </select>
+                        </div>
+                        <div class="form-media">
+                            <div class="image-upload" id="imageUpload">
+                                <input type="file" id="imageInput" name="imagen" accept="image/*" hidden>
+                                <div class="upload-placeholder" id="uploadPlaceholder">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+                                        <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/>
+                                    </svg>
+                                    <span>Subir imagen</span>
+                                </div>
+                                <img id="previewImage" class="preview-image" alt="Preview">
+                            </div>
+                            <textarea name="descripcion" placeholder="Descripción ..." class="form-textarea"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <button type="button" id="submitBtn" class="btn btn-primary">Agregar</button>
+        </section>
+    </main>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModal">&times;</span>
+            <h3 class="form-title">Editar registro:</h3>
+            <form id="editForm" class="flower-form">
+                <input type="hidden" name="id" id="editId">
+                <div class="form-layout">
+                    <div class="form-fields">
+                        <input type="text" name="nombre_comun" id="editNombreComun" placeholder="Nombre común" required class="form-input">
+                        <input type="text" name="nombre_cientifico" id="editNombreCientifico" placeholder="Nombre científico" class="form-input">
+                        <select name="genero" id="editGenero" class="form-select">
+                            <option value="">Genero</option>
+                        </select>
+                        <select name="origen" id="editOrigen" class="form-select">
+                            <option value="">Origen</option>
+                        </select>
+                        <select name="epoca_floracion" id="editEpocaFloracion" class="form-select">
+                            <option value="">Época de floración</option>
+                        </select>
+                    </div>
+                    <div class="form-media">
+                        <div class="image-upload" id="editImageUpload">
+                            <input type="file" id="editImageInput" name="imagen" accept="image/*" hidden>
+                            <div class="upload-placeholder" id="editUploadPlaceholder">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+                                    <path d="M4.14 15.08c2.62-1.57 5.24-1.43 7.86.42 2.74 1.94 5.49 2 8.23.19"/>
+                                </svg>
+                                <span>Cambiar imagen</span>
+                            </div>
+                            <img id="editPreviewImage" class="preview-image" alt="Preview">
+                        </div>
+                        <textarea name="descripcion" id="editDescripcion" placeholder="Descripción ..." class="form-textarea"></textarea>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                    <button type="button" id="deleteBtn" class="btn btn-danger">Eliminar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
